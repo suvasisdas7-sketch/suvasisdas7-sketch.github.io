@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suvasis Das</title>
+<meta name="description" content="Suvasis Das is a machine learning researcher at IIT Delhi working on the evaluation of large language models, explainable AI and legal NLP.">
+<meta name="claude:search" content="Personal academic website of Suvasis Das, a machine learning researcher. Covers the PROSLEX legal AI benchmark with a results chart, research posts, education, skills and contact links. Deep red bands with an illustrated court case file and highlighter marks. Also: portfolio, homepage, online CV.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Zilla+Slab:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d10);--ink:light-dark(#250c11,#f8e9eb);--soft:light-dark(#6a474d,#cdabb0);--pink:light-dark(#fbdfe2,#35161c);--line:light-dark(#e6c3c8,#57303a);--red:#8f172b;--bar:light-dark(#8f172b,#e5667a);--mark:#ffe84d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,52px)}h2{font-size:clamp(30px,4vw,40px)}h3{font-size:22px;line-height:1.2}
+p{margin:0;max-width:66ch}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.red{background:var(--red);color:#fff}
+.pink{background:var(--pink)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:clamp(20px,4vw,48px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.two.top{align-items:start}
+.lead{font-size:18px;margin-top:20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btns a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid currentColor;border-radius:4px;font-weight:600;text-decoration:none}
+.btns a.main{background:var(--mark);border-color:var(--mark);color:#250c11}
+.file{margin:0}
+.folder{position:relative;background:#d65267;border-radius:4px 14px 8px 8px;padding:34px 20px 20px 30px;box-shadow:0 24px 0 -8px #650d1c}
+.folder::before{content:"";position:absolute;left:0;top:-20px;width:42%;height:30px;background:#d65267;border-radius:10px 14px 0 0}
+.sheet{position:relative;background:#fff;color:#250c11;padding:26px clamp(18px,3vw,34px) 30px;transform:rotate(-1.4deg);box-shadow:6px 8px 0 #a92f45}
+.sheet b{display:block;font:600 22px/1.2 "Zilla Slab",Georgia,serif;margin-bottom:18px}
+.sheet i{display:block;height:8px;border-radius:2px;background:#ead9dc;margin:11px 0}
+.hl{font:500 19px/1.65 "Zilla Slab",Georgia,serif;margin:14px 0 2px}
+.hl mark{background:var(--mark);color:inherit;padding:3px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl.ai mark{background:#ffb3c0}
+.who{display:block;font-size:13px;font-weight:600;margin-bottom:14px}
+.tie{position:absolute;left:8px;top:54px;width:16px;height:70px;border:4px solid #fff;border-radius:10px;z-index:1}
+figcaption{margin-top:34px;font-size:14px;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:20px 40px;margin:30px 0 0}
+.facts div{flex:0 1 auto}.facts dt{font-size:14px;color:var(--soft)}
+.facts dd{margin:0;font:600 40px/1.1 "Zilla Slab",Georgia,serif}
+.facts div{display:flex;flex-direction:column-reverse}
+.row{display:grid;grid-template-columns:minmax(0,148px) minmax(0,1fr) 40px;gap:12px;align-items:center;margin:11px 0}
+.row span small{display:block;font-weight:400;font-size:13px;color:var(--soft);line-height:1.3}
+.row span{font-weight:600;line-height:1.3}
+.row u{display:block;height:24px;background:var(--bar);text-decoration:none}
+.row.best u{background:var(--mark);box-shadow:inset 0 0 0 2px var(--ink)}
+.row em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--soft);margin-top:16px}
+.cite{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
+.post{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.post:first-of-type{margin-top:28px}
+.post time,.post .sub{color:var(--soft)}
+ul{margin:12px 0 0;padding-left:20px;max-width:70ch}li{margin:6px 0}
+dl.skills{margin:24px 0 0}.skills dt{font-weight:600;margin-top:16px}.skills dd{margin:2px 0 0;color:var(--soft)}
+.edu>div{margin-top:24px}
+footer .links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:20px;font-size:18px}
+footer .links a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+@media(max-width:640px){.two,.post{grid-template-columns:minmax(0,1fr)}nav{gap:0 18px}.row{grid-template-columns:minmax(0,118px) minmax(0,1fr) 38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band red"><div class="in">
+  <nav aria-label="Main"><a href="#proslex">PROSLEX</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+  <div class="two">
+    <div>
+      <h1>Suvasis Das</h1>
+      <p class="lead">I'm a machine learning researcher. I study how AI systems, especially generative models, can be evaluated, trusted and made secure.</p>
+      <p class="lead">I'm currently a Project Scientist at the School of Public Policy, IIT Delhi.</p>
+      <div class="btns"><a class="main" href="https://arxiv.org/abs/2608.08830">Read the paper</a><a href="https://github.com/suvasis7">GitHub</a></div>
+    </div>
+    <figure class="file">
+      <div class="folder"><span class="tie"></span>
+        <div class="sheet">
+          <b>Hospital case: rioting, IPC 147</b>
+          <i></i><i style="width:86%"></i>
+          <p class="hl"><mark>led a group that assaulted and threatened hospital staff</mark></p>
+          <span class="who">Marked by legal experts</span>
+          <i></i><i style="width:72%"></i>
+          <p class="hl ai"><mark>a physical fight</mark></p>
+          <span class="who">Cited by GPT-4</span>
+          <i style="width:92%"></i>
+        </div>
+      </div>
+      <figcaption>GPT-4 predicted the correct statute but pointed to different grounds. Illustration; passages paraphrased from Section 5.3 of the PROSLEX paper.</figcaption>
+    </figure>
+  </div>
+</div></header>
+
+<main>
+<section class="band" id="proslex"><div class="in two top">
+  <div>
+    <h2>PROSLEX: can models find the right law and explain why?</h2>
+    <p class="lead">PROSLEX is an expert-annotated dataset of Indian Supreme Court judgments for predicting which Indian Penal Code statutes apply to a case.</p>
+    <p style="margin-top:16px">I built the data-cleaning and preprocessing pipeline, designed and ran the benchmarking experiments, and implemented the evaluation of both predictions and explanations.</p>
+    <dl class="facts"><div><dt>judgments, 1950–2016</dt><dd>1,623</dd></div><div><dt>statutes covered</dt><dd>7</dd></div></dl>
+    <p class="cite">S. Adhikary, U. Bhattacharya, V. K. Singh, A. Sharma, S. K. Nigam, <strong>S. Das</strong>, S. K. Guha, K. Rudra, K. Ghosh (2026). <a href="https://arxiv.org/abs/2608.08830">PROSLEX: A Novel Dataset for Expert-Annotated Legal Statute Prediction for Indian Judiciary</a>. ICAIL 2026, Singapore.</p>
+  </div>
+  <div>
+    <h3>A model trained on Indian legal text predicted best</h3>
+    <div id="chart" style="margin-top:20px"></div>
+    <p class="note">Macro-F1 for statute prediction, from Table 4 of the paper. For each large language model, the best prompting method is shown.</p>
+  </div>
+</div></section>
+
+<section class="band pink" id="experience"><div class="in">
+  <h2>Research experience</h2>
+  <article class="post"><time>June 2026 – present</time><div>
+    <h3>Project Scientist, IIT Delhi</h3>
+    <p class="sub">School of Public Policy. Principal investigator: Prof. Ambuj D. Sagar. Funded by the R D Tata Trust.</p>
+    <ul><li>Building Python pipelines that collect, clean and link publication, patent and trademark data for science, technology and innovation policy analysis.</li><li>Supporting text analysis, exploratory machine learning and econometric models.</li></ul></div></article>
+  <article class="post"><time>November 2024 – November 2025</time><div>
+    <h3>Project Associate in NLP, IISER Kolkata</h3>
+    <p class="sub">Explainable legal AI for the Indian judiciary. Supervisor: Dr. Kripabandhu Ghosh.</p>
+    <ul><li>Compared large language models with fine-tuned transformers under zero-shot, few-shot and chain-of-thought prompting.</li><li>Measured explanation quality with ROUGE, BLEU and BERTScore alongside prediction performance.</li></ul></div></article>
+</div></section>
+
+<section class="band" id="education"><div class="in two top">
+  <div class="edu">
+    <h2>Education</h2>
+    <div><h3>M.Sc. Data Science</h3><p>Dhirubhai Ambani University (formerly DA-IICT), Gandhinagar, 2022–2024</p>
+      <p style="margin-top:8px">Thesis: <a href="https://github.com/suvasis7/End-to-End-Diabetes-Prediction-Application-Using-Machine-Learning">Predictive Analytics for Diabetes Using Machine Learning</a>, supervised by Dr. Gopinath Panda. Compared Random Forest, SVM and XGBoost, reaching about 82% test accuracy, and used SHAP to explain the predictions.</p></div>
+    <div><h3>B.Tech in Electrical Engineering</h3><p>RCCIIT, Kolkata</p></div>
+    <div><h3>All India Rank 13</h3><p>ISI PGDSMA</p></div>
+  </div>
+  <div>
+    <h2>Skills</h2>
+    <dl class="skills"><dt>Programming</dt><dd>Python, R, SQL, Stata, LaTeX, Git</dd><dt>Machine learning</dt><dd>PyTorch, TensorFlow, Keras, Scikit-learn, XGBoost, Hugging Face Transformers</dd><dt>Evaluation and explainability</dt><dd>Macro-F1, ROUGE, BLEU, BERTScore, SHAP</dd><dt>Data</dt><dd>Pandas, NumPy, SciPy, Scrapy, Selenium, record linkage</dd><dt>Languages</dt><dd>Bengali (native), English and Hindi (fluent)</dd></dl>
+  </div>
+</div></section>
+</main>
+
+<footer class="band red" id="contact"><div class="in">
+  <h2>Contact</h2>
+  <p class="lead">I'm interested in PhD research on evaluating large language models, explainable AI, and trustworthy and secure AI.</p>
+  <div class="links"><a href="mailto:suvasisdas7@gmail.com">suvasisdas7@gmail.com</a><a href="https://www.linkedin.com/in/suvasis-das-631a3411b/">LinkedIn</a><a href="https://github.com/suvasis7">GitHub</a></div>
+</div></footer>
+<script>{
+const rows=[['InLegalBERT','Fine-tuned',.82],['LegalBERT','Fine-tuned',.80],['GPT-4','Chain-of-thought',.75],['DeepSeek','Chain-of-thought',.73],['BERT-base','Fine-tuned',.67],['Longformer','Fine-tuned',.67],['Claude','Chain-of-thought',.66],['RoBERTa','Fine-tuned',.64],['Llama 3.1 70B','Few-shot',.64]];
+document.getElementById('chart').innerHTML=rows.map(([n,s,v],i)=>`<div class="row${i?'':' best'}"><span>${n}<small>${s}</small></span><u style="width:${v*100}%"></u><em>${v.toFixed(2)}</em></div>`).join('');
+}</script>
+</body>
+</html>
